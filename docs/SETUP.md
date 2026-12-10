@@ -14,8 +14,8 @@ the setup work). Say: *"Follow Automation-co-lead/docs/SETUP.md with me, one ste
 ## Done already (10 Dec 2026)
 
 - The bot account exists, and the GitHub program `gh` on this laptop is signed in as the bot.
-- A GitHub token is saved on this laptop as `GITHUB_RO_TOKEN`, probably the one made for the Multimodal co-lead. It is
-  "fine-grained": it only reaches the repos that were chosen for it, so it probably does not reach ours yet (step 6).
+- A GitHub token is saved on this laptop as `GITHUB_RO_TOKEN`, probably the one made for the Multimodal co-lead. Our four code
+  repos are public, so it can read them. The laptop needs no new token.
 - The connectors Notion, Google Drive, zoom-meeting-connector-R2, n8n-MCP-servr and CRM work in your Claude account.
 - The Claude desktop app is new enough (2.1.341; the guard needs 2.1.295 or later). The separate `claude` program in the
   terminal is 2.1.251, which is **too old**: use the desktop app.
@@ -27,8 +27,9 @@ Rules on private repos need a paid GitHub plan for organizations.
 1. On GitHub: FlolabsInnovationsGroup > Settings > Billing and licensing. Read the plan name.
 2. **Team or Enterprise:** go on.
    **Free:** choose one and tell Claude:
-   - **Upgrade to Team** (best: `main` is really protected); or
-   - **Stay on Free, private, without rules**: the guard and the bot's rights are then the only protection. Skip step 5.
+   - **Stay on Free, private, without rules**: skip step 5. The guard and the bot's rights are then the only protection; or
+   - **Upgrade to Team**: `main` is really protected, but GitHub charges for every member of the organization.
+   On Free, do not make `mmp-co-lead` private either: its rules would stop working.
 
 **Test:** you know which one you have.
 
@@ -43,14 +44,13 @@ Rules on private repos need a paid GitHub plan for organizations.
 
 ## Step 3. Let the bot in (You, 10 minutes)
 
-| Repo | The bot's role |
-|---|---|
-| `Automation-co-lead` | **Write** |
-| `Emails_automation`, `Meetings_automation`, `Toggl_automation`, `ahsan_meetings_automation` | **Read** |
+1. In `Automation-co-lead`: Settings > Collaborators and teams > Add people > `flolabs-colead-bot`, role **Write**. Never make it a
+   member of the organization.
+2. In a private window, signed in as the bot, accept at
+   https://github.com/FlolabsInnovationsGroup/Automation-co-lead/invitations.
 
-Add it under Settings > Collaborators as an **outside collaborator**. Never make it a member of the organization. Accept the
-invitations as the bot (private window, https://github.com/notifications). On a paid plan an outside collaborator on a private
-repo can cost one seat.
+The four code repos are public, so the bot can read them already. On a paid plan an outside collaborator on a private repo can cost
+one seat.
 
 **Test:** the bot is listed as "Outside collaborator" with the right role, without "Mixed roles".
 
@@ -61,14 +61,14 @@ another login is saved on the laptop.
 
 ```
 git remote add origin https://github.com/FlolabsInnovationsGroup/Automation-co-lead.git
-git config credential.helper ""
+git config credential.helper '""'
 git config --add credential.helper "!gh auth git-credential"
 gh auth status
 git push -u origin main
 git push -u origin state
 ```
 
-`gh auth status` must say `flolabs-colead-bot`. If not, stop.
+`gh auth status` must say `flolabs-colead-bot`. If not, stop. (In Git Bash, write `""` instead of `'""'`.)
 
 **Test:** GitHub shows the branches `main` and `state`, and every commit is by flolabs-colead-bot.
 
@@ -79,37 +79,27 @@ git push -u origin state
    only".
 2. Settings > General > Pull requests: untick "Allow merge commits".
 
-**Test (Claude):** make a tiny change on a branch `proposal/test`, push it, open a pull request. Then:
-- a direct `git push origin main` is **rejected** by GitHub;
-- the pull request cannot be merged until **you** approve it. Approve it, merge it, done.
+**Test:** on GitHub, open README.md on `main`, click the pencil, change one letter, click "Commit changes". "Commit directly to the
+main branch" must not be possible. Click Cancel.
 
-## Step 6. Tokens (You, 15 minutes)
+## Step 6. A token for the cloud (You, 5 minutes)
 
-1. As the bot: Settings > Developer settings > Personal access tokens. Make one token called **Automation co-lead cloud**, 90
-   days.
-   - First try **Fine-grained**: owner FlolabsInnovationsGroup, the five repos above, Contents: Read, Pull requests: Read,
-     Issues: Read.
-   - If you cannot choose the organization (normal for outside collaborators), use **classic** with only `repo`. The bot's roles
-     from step 3 then limit it, and the co-lead uses it in read-only mode.
-2. Keep it in your password manager for step 8. Do not paste it here.
-3. **The laptop** uses its own saved token. Choose one:
-   - as the bot, open the token that is there now and add the five repos above to it; or
-   - if that is not possible, save the new token on the laptop: in **PowerShell**, run the line below and paste the token when it asks.
-     Nobody sees it, and the Multimodal co-lead on this laptop then uses it too, so it must also reach that team's repos. Then close the
-     Claude app completely and open it again.
-4. Write the expiry dates in your calendar.
+1. In a private window, signed in as the bot: https://github.com/settings/personal-access-tokens/new
+2. Name `Automation co-lead cloud`, resource owner `flolabs-colead-bot`, expiration 90 days, repository access **Public
+   repositories**. No other permissions. Generate.
+3. Copy it into your password manager for step 8. Never paste it in a chat. Write the expiry date in your calendar.
 
-```powershell
-$s = Read-Host "Paste the token" -AsSecureString; [Environment]::SetEnvironmentVariable("GITHUB_RO_TOKEN", [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)), "User")
-```
+This token can only read public repos. If one of the four code repos becomes private, the bot needs Read on it and a token that reaches
+it.
 
-**Test:** in step 7, the start note says "HTTP 200" and the question about `Emails_automation` works.
+**Test:** the token is in your password manager.
 
 ## Step 7. First run on the laptop (You and Claude, 20 minutes)
 
 1. Claude runs the tests: `python tests/test_guard.py` and `python tests/test_hooks.py`. Both must say OK.
 2. Open the folder `Automation-co-lead` **itself** as a new Claude chat. Trust the folder, and approve the server
-   `colead-github`. Use the normal permission mode.
+   `colead-github`. Use the normal permission mode, and **switch "worktree" off**: in a separate copy of the repo, the notebook cannot
+   open.
 3. Ask these, one by one:
 
 | Ask | You should see |

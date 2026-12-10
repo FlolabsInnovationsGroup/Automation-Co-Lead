@@ -17,7 +17,7 @@ Read a brief in the Claude app under the scheduled task, or on GitHub: branch `s
 
 ## Commands
 
-Open the folder `Automation-co-lead` in the Claude app and type:
+Open the folder `Automation-co-lead` in the Claude app, with "worktree" switched off, and type:
 
 | Command | What you get |
 |---|---|
