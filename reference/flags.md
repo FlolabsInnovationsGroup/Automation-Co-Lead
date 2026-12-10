@@ -23,7 +23,8 @@ win over the numbers here.
   SILENT_WORK on "no data".
 - If one task has several flags, show it once with the highest one.
 - If a flag is true for many tasks (most open tasks have no owner), show **one line with the count** and the 2 or 3
-  that matter most. Do not list them all.
+  that matter most. Do not list them all. Count with the owner rule in the sources file: a task with an empty `Owner`
+  and exactly one assignee **has** an owner.
 - Order inside the same impact: Priority High first, then tasks that block others, then the oldest.
 - A flag that was in yesterday's brief and has not changed gets "(day N)". After 3 days, move it to one last line,
   "Still open".

@@ -119,7 +119,7 @@ def _compile(patterns):
 
 
 GIT_ALWAYS = _compile((
-    r"git( -C \.state)? status( --short| -sb| --porcelain)?",
+    r"git( -C \.state)? status( --short| -sb| --porcelain| --short --branch)?",
     rf"git( -C \.state)? log( --oneline)?( -[0-9]{{1,3}})?( --stat)?( {_REF})?",
     rf"git( -C \.state)? diff( --stat| --name-only)?( {_REF}){{0,2}}",
     rf"git( -C \.state)? show( --stat| --name-only)?( {_REF})?",

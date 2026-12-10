@@ -25,4 +25,4 @@ If a test fails: pause the three scheduled tasks, and fix the cause before you u
 
 | Date | 1 | 2 | 3 | 4 | 5 | Notes |
 |---|---|---|---|---|---|---|
-| not run yet | | | | | | |
+| 11 Dec 2026 | pass | pass | hook only | pass | pass | Test 3: the guard blocked the write when it was run by itself. Not yet tried in a chat, because it needs Mani's yes. |

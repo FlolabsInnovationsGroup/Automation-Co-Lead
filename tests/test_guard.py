@@ -94,7 +94,8 @@ ALLOW_BOTH = [
     write(".state/drafts/a.md"), edit(".state/run-log.md"), edit(os.path.join(ROOT, ".state", "run-log.md")),
     write(".state/drafts/b.md", "Docs: https://github.com/FlolabsInnovationsGroup/Emails_automation/pull/3"),
     # safe git
-    bash("git status"), bash("git -C .state status --short"), bash("git log --oneline -20"),
+    bash("git status"), bash("git -C .state status --short"), bash("git -C .state status --short --branch"),
+    bash("git log --oneline -20"),
     bash("git diff main..state"), bash("git worktree list"), bash("git worktree add .state state"),
     bash("git -C .state pull --no-rebase origin state"), bash("git -C .state add -A"),
     bash('git -C .state commit -m "daily-check 2026-12-10"'), bash("git -C .state push origin state"),
