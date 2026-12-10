@@ -1,0 +1,10 @@
+# The agent's notebook is a separate branch ("state"), shown here as a folder.
+.state/
+.logs/
+# Personal settings and secrets never go into the repo.
+.claude/settings.local.json
+CLAUDE.local.md
+.env
+.env.*
+__pycache__/
+*.pyc

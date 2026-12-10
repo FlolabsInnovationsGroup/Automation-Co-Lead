@@ -1,0 +1,2 @@
+# Keep Linux line endings everywhere. Windows line endings would break the hooks in cloud runs.
+* text=auto eol=lf

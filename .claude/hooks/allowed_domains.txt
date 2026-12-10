@@ -1,0 +1,14 @@
+# Links the agent may put in anything it writes. The guard blocks every other link.
+# One per line: a website (its subdomains are included), or a website with the start of a path.
+# Only the lead changes this file, through a pull request.
+#
+# The n8n website is left out on purpose: opening a webhook link can start a workflow.
+# Name a workflow by its name and ID instead.
+notion.so
+notion.com
+notion.site
+github.com/flolabsinnovationsgroup
+docs.google.com
+drive.google.com
+zoom.us
+crm.flolabsinnovations.com
