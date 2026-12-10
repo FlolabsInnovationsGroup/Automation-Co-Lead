@@ -167,8 +167,10 @@ class SessionStart(unittest.TestCase):
 
     def test_last_runs_are_shown_even_with_unusual_characters(self):
         self.start()
-        self.put("run-log.md", "# Run log\n2026-12-10 05:00 UTC | cloud | daily-check | ✅ ok | سلام | -\n")
-        self.assertIn("✅", self.start())
+        self.put("run-log.md", "# Run log\n`YYYY-MM-DD HH:MM UTC | mode`\n2026-12-10 05:00 UTC | cloud | daily-check | ✅ ok | سلام | -\n")
+        out = self.start()
+        self.assertIn("✅", out)
+        self.assertNotIn("YYYY", out)
 
 
 class Files(unittest.TestCase):

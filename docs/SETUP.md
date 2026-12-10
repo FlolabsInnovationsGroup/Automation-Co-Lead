@@ -14,7 +14,8 @@ the setup work). Say: *"Follow Automation-co-lead/docs/SETUP.md with me, one ste
 ## Done already (10 Dec 2026)
 
 - The bot account exists, and the GitHub program `gh` on this laptop is signed in as the bot.
-- A read token is saved on this laptop as `GITHUB_RO_TOKEN` (made for the Multimodal co-lead, the same bot).
+- A GitHub token is saved on this laptop as `GITHUB_RO_TOKEN`, probably the one made for the Multimodal co-lead. It is
+  "fine-grained": it only reaches the repos that were chosen for it, so it probably does not reach ours yet (step 6).
 - The connectors Notion, Google Drive, zoom-meeting-connector-R2, n8n-MCP-servr and CRM work in your Claude account.
 - The Claude desktop app is new enough (2.1.341; the guard needs 2.1.295 or later). The separate `claude` program in the
   terminal is 2.1.251, which is **too old**: use the desktop app.
@@ -90,10 +91,19 @@ git push -u origin state
      Issues: Read.
    - If you cannot choose the organization (normal for outside collaborators), use **classic** with only `repo`. The bot's roles
      from step 3 then limit it, and the co-lead uses it in read-only mode.
-2. Keep it on your clipboard or in your password manager for step 8. Do not paste it here.
-3. Write the expiry date in your calendar.
+2. Keep it in your password manager for step 8. Do not paste it here.
+3. **The laptop** uses its own saved token. Choose one:
+   - as the bot, open the token that is there now and add the five repos above to it; or
+   - if that is not possible, save the new token on the laptop: in **PowerShell**, run the line below and paste the token when it asks.
+     Nobody sees it, and the Multimodal co-lead on this laptop then uses it too, so it must also reach that team's repos. Then close the
+     Claude app completely and open it again.
+4. Write the expiry dates in your calendar.
 
-**Test (Claude):** on the laptop, the saved token reaches the new repos: step 7 shows "HTTP 200" and the GitHub question works.
+```powershell
+$s = Read-Host "Paste the token" -AsSecureString; [Environment]::SetEnvironmentVariable("GITHUB_RO_TOKEN", [Runtime.InteropServices.Marshal]::PtrToStringBSTR([Runtime.InteropServices.Marshal]::SecureStringToBSTR($s)), "User")
+```
+
+**Test:** in step 7, the start note says "HTTP 200" and the question about `Emails_automation` works.
 
 ## Step 7. First run on the laptop (You and Claude, 20 minutes)
 

@@ -76,7 +76,7 @@ ALLOW_BOTH = [
     ("Grep", {"pattern": "/api/v1", "path": "reference"}), ("Glob", {"pattern": "memory/*.md"}),
     # built-in tools, and the two that helpers need to report back
     ("Skill", {"skill": "status"}), ("ToolSearch", {"query": "x"}), ("TodoWrite", {"todos": []}),
-    ("SubagentHandback", {}), ("ReadNotifications", {}), ("Agent", {"subagent_type": "notion-reader", "prompt": "x"}),
+    ("SubagentHandback", {}), ("ReadNotifications", {}), ("TaskOutput", {"task_id": "x"}), ("Agent", {"subagent_type": "notion-reader", "prompt": "x"}),
     ("mcp__ccd_turn__update_plan", {"items": []}), ("mcp__ccd_turn__wrap_up", {"actions": [{"label": "Next"}]}),
     # reading the team's sources: by ID (laptop) and by name (cloud)
     (NOTION + "notion-fetch", {"id": TEAM_PAGE}), ("mcp__Notion__notion-query-data-sources", {}),
@@ -161,7 +161,7 @@ DENY_BOTH = [
     crm("find_many_people; delete_one_person"), crm("activate_workflow_version"), crm(None),
     (CRM + "execute_tool", {}),
     # risky Notion changes
-    notion_create(9), notion_update(command="replace_content"), notion_update(allow_deleting_content=True),
+    notion_create(9), (NOTION + "notion-create-pages", {"pages": "[{}, {}]"}), notion_update(command="replace_content"), notion_update(allow_deleting_content=True),
     # links that are not on the list
     notion_update("see https://evil.example/x"), notion_update("see http://notion.com.evil.example/x"),
     notion_update("[x](//evil.example/a)"), notion_update("www.evil.example"), notion_update("evil.example/path"),
@@ -184,11 +184,12 @@ DENY_BOTH = [
     ("NotebookEdit", {"notebook_path": "a.ipynb", "new_source": "x"}), ("Write", {"content": "no path"}),
     # files that hold passwords
     ("Read", {"file_path": os.path.expanduser("~/.claude.json")}), ("Read", {"file_path": "~/.ssh/id_rsa"}),
-    ("Read", {"file_path": ".env"}), ("Grep", {"pattern": "x", "path": os.path.expanduser("~/.ssh")}),
+    ("Read", {"file_path": ".env"}), ("Read", {"file_path": ".git/config"}), ("Grep", {"pattern": "x", "path": os.path.expanduser("~/.ssh")}),
     ("Read", {"file_path": "/proc/self/environ"}), ("Read", {"file_path": "~/.config/gh/hosts.yml"}),
     # commands: one plain git command only
     bash("git status; ls"), bash("git status && ls"), bash("git status | cat"), bash("git log > x"),
     bash("git status `ls`"), bash("git status $(ls)"), bash("git status\nls"), bash("git log $HOME"),
+    bash("git diff memory/../../x"),
     bash("ls"), bash("cat README.md"), bash("python x.py"), bash("curl https://example.com"), bash("rm -rf ."),
     bash("git config user.name x"), bash("git remote add x y"), bash("git -c core.pager=x log"),
     bash("git reset --hard"), bash("git checkout main"), bash("git add -A"), bash("git add .claude/settings.json"),

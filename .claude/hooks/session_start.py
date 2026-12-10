@@ -162,7 +162,7 @@ def main():
     run_log = os.path.join(STATE, "run-log.md")
     if os.path.isfile(run_log):
         with open(run_log, encoding="utf-8", errors="replace") as fh:
-            last = [line.rstrip() for line in fh if " UTC | " in line][-3:]
+            last = [line.rstrip() for line in fh if re.match(r"\d{4}-\d\d-\d\d ", line)][-3:]
         if last:
             out.append("last runs:\n" + "\n".join(last))
     print("\n".join(out))

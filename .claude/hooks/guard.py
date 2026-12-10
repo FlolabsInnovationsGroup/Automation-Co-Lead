@@ -27,7 +27,7 @@ ROOT = os.path.realpath(os.path.join(HOOK_DIR, "..", ".."))
 # 1. Claude Code's own tools
 # --------------------------------------------------------------------------------------
 SAFE_BUILTINS = {
-    "Skill", "ToolSearch", "TodoWrite", "TaskCreate", "TaskUpdate", "TaskList", "TaskGet",
+    "Skill", "ToolSearch", "TodoWrite", "TaskCreate", "TaskUpdate", "TaskList", "TaskGet", "TaskOutput", "TaskStop",
     "EnterPlanMode", "ExitPlanMode", "AskUserQuestion",
     # Helpers hand their report back with these two. Without them they never report.
     "SubagentHandback", "ReadNotifications",
@@ -101,7 +101,7 @@ NOTEBOOK_FILES = (".state/run-log.md",)
 INSTRUCTION_FILES = {"claude.md", "claude.local.md", "skill.md", "agents.md", ".mcp.json"}
 SECRET_FILES = re.compile(
     r"(^|[\\/])(\.claude\.json|\.credentials[^\\/]*|\.git-credentials|hosts\.yml|[._]netrc|\.npmrc|"
-    r"\.env(\.[^\\/]*)?|environ|id_[a-z0-9]+|[^\\/]*\.(pem|key|pfx))$|[\\/]\.(ssh|aws|gnupg)([\\/]|$)",
+    r"\.env(\.[^\\/]*)?|\.git[\\/]config|environ|id_[a-z0-9]+|[^\\/]*\.(pem|key|pfx))$|[\\/]\.(ssh|aws|gnupg)([\\/]|$)",
     re.IGNORECASE)
 
 # --------------------------------------------------------------------------------------
@@ -458,6 +458,8 @@ def check_mcp(tool, tin, helper, cloud):
     if tin.get("allow_deleting_content"):
         return "deny", "the co-lead never deletes pages or databases"
     pages = tin.get("pages")
+    if name == "notion-create-pages" and not isinstance(pages, list):
+        return "deny", "give the pages as a list"
     if isinstance(pages, list) and len(pages) > MAX_ROWS:
         return "deny", f"at most {MAX_ROWS} rows per batch"
     problem = text_problem(tin, autolinks=True)
