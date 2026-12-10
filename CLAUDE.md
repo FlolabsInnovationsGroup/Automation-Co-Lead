@@ -46,8 +46,8 @@ automations we have, and build the ones we will need next.
 
 ## Start routine (every session)
 
-1. Read the session start notes. They give the **mode** and the **current time**. If they are missing, the
-   hooks did not run: say so and stop.
+1. Read the session start notes. They come with the first message and give the **mode** and the **current time**;
+   later messages repeat both. If they are missing, the hooks did not run: say so and stop.
    - **CLOUD** (`COLEAD_MODE=cloud`): read and draft only. Nobody is there to answer. Never ask, never wait.
    - **LAPTOP**: Mani is there. Writes are possible after a yes.
 2. Make sure the folder `.state/` exists. If not, tell Mani.
