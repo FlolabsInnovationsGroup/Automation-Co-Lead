@@ -94,7 +94,8 @@ ALLOW_BOTH = [
     write(".state/drafts/a.md"), edit(".state/run-log.md"), edit(os.path.join(ROOT, ".state", "run-log.md")),
     write(".state/drafts/b.md", "Docs: https://github.com/FlolabsInnovationsGroup/Emails_automation/pull/3"),
     # safe git
-    bash("git status"), bash("git -C .state status --short"), bash("git log --oneline -20"),
+    bash("git status"), bash("git -C .state status --short"), bash("git -C .state status --short --branch"),
+    bash("git log --oneline -20"),
     bash("git diff main..state"), bash("git worktree list"), bash("git worktree add .state state"),
     bash("git -C .state pull --no-rebase origin state"), bash("git -C .state add -A"),
     bash('git -C .state commit -m "daily-check 2026-12-10"'), bash("git -C .state push origin state"),
@@ -348,9 +349,20 @@ class RealProcess(Base):
         for hidden in (FAKE_TOKEN, "someone@example.com", "Private Person"):
             self.assertNotIn(hidden, text)
 
-    def test_logs_go_to_one_file_per_machine(self):
-        self.call(bash("ls"), mode="cloud")
-        self.assertTrue(any(f.startswith("actions-cloud-") for f in os.listdir(self.tmp.name)))
+    def test_every_cloud_run_has_its_own_log(self):
+        """Git cannot merge a file while the guard writes to it, so two runs must never share one."""
+        for session in ("11111111-aaaa", "22222222-bbbb", "../../evil", None):
+            data = {"tool_name": "Bash", "tool_input": {"command": "ls"}, "cwd": ROOT, "session_id": session}
+            self.verdict(self.run_guard(json.dumps(data), mode="cloud"))
+        names = sorted(f for f in os.listdir(self.tmp.name) if f.startswith("actions-cloud-"))
+        ends = [n.rsplit("-", 1)[1] for n in names]
+        self.assertEqual(ends, sorted(["11111111.jsonl", "22222222.jsonl", "evil.jsonl", "unknown.jsonl"]), names)
+
+    def test_the_laptop_has_one_log_a_month(self):
+        for session in ("11111111-aaaa", "22222222-bbbb"):
+            self.run_guard(json.dumps({"tool_name": "Bash", "tool_input": {"command": "ls"}, "cwd": ROOT,
+                                       "session_id": session}))
+        self.assertEqual(len([f for f in os.listdir(self.tmp.name) if f.startswith("actions-laptop-")]), 1)
 
 
 if __name__ == "__main__":

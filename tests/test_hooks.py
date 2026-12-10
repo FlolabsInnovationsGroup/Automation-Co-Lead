@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
+import time
 import unittest
 
 sys.dont_write_bytecode = True
@@ -96,11 +98,58 @@ class SessionStart(unittest.TestCase):
         self.tmp.cleanup()
 
     def start(self, mode="laptop", repo=None, **env):
-        out = run(sys.executable, os.path.join(HOOKS, "session_start.py"), COLEAD_MODE=mode,
+        out = run(sys.executable, os.path.join(HOOKS, "session_start.py"), stdin="", COLEAD_MODE=mode,
                   COLEAD_TEST_ROOT=repo or self.repo, **env)
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertNotIn("error:", out.stdout)
         return out.stdout
+
+    def hook(self, event, session="s1", **env):
+        """Run it the way Claude Code does, with its own folder for temporary files."""
+        data = json.dumps({"session_id": session, "hook_event_name": event})
+        out = run(sys.executable, os.path.join(HOOKS, "session_start.py"), stdin=data, COLEAD_MODE="laptop",
+                  COLEAD_TEST_ROOT=self.repo, TEMP=self.tmp.name, TMP=self.tmp.name, TMPDIR=self.tmp.name, **env)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertNotIn("error:", out.stdout)
+        return out.stdout
+
+    def test_the_first_message_gets_the_notes(self):
+        self.assertIn("no snapshots yet", self.hook("SessionStart"))
+        first, second = self.hook("UserPromptSubmit"), self.hook("UserPromptSubmit")
+        self.assertIn("no snapshots yet", first)
+        self.assertNotIn("no snapshots yet", second)
+        for out in (first, second):
+            self.assertIn("mode: LAPTOP", out)
+            self.assertRegex(out, r"current time: \d{4}-\d\d-\d\d \d\d:\d\d UTC")
+        self.hook("SessionStart")       # the chat is opened again later
+        self.assertIn("no snapshots yet", self.hook("UserPromptSubmit"))
+
+    def test_the_first_message_gets_the_notes_without_a_start_hook(self):
+        self.assertIn("no snapshots yet", self.hook("UserPromptSubmit"))
+
+    def test_chats_do_not_mix_up_their_notes(self):
+        self.hook("SessionStart", session="a")
+        self.hook("UserPromptSubmit", session="a")
+        self.assertIn("no snapshots yet", self.hook("UserPromptSubmit", session="b"))
+
+    def test_the_first_message_waits_for_slow_checks(self):
+        find = ("import sys; sys.path.insert(0, sys.argv[1]); sys.dont_write_bytecode = True; import session_start as s; "
+                "print(s.Handover('slow').base)")
+        base = run(sys.executable, "-c", find, HOOKS, COLEAD_TEST_ROOT=self.repo, TEMP=self.tmp.name,
+                   TMP=self.tmp.name, TMPDIR=self.tmp.name).stdout.strip()
+        with open(base + ".running", "w"):
+            pass
+
+        def finish():
+            with open(base + ".ready", "w", encoding="utf-8") as fh:
+                fh.write("NOTES FROM THE SLOW CHECKS")
+        timer = threading.Timer(1.5, finish)
+        timer.start()
+        began = time.time()
+        out = self.hook("UserPromptSubmit", session="slow")
+        timer.join()
+        self.assertIn("NOTES FROM THE SLOW CHECKS", out)
+        self.assertGreater(time.time() - began, 1.4)
 
     def put(self, path, text):
         full = os.path.join(self.repo, ".state", path)
@@ -137,6 +186,38 @@ class SessionStart(unittest.TestCase):
         run("git", "-C", ".state", "commit", "-m", "daily-check", cwd=clone)
         pushed = run("git", "-C", ".state", "push", "origin", "state", cwd=clone)
         self.assertEqual(pushed.returncode, 0, pushed.stderr)
+
+    def test_unsaved_work_does_not_stop_the_update(self):
+        """A chat that ends without saving must not cut the laptop off from the cloud's work."""
+        bare, clone = os.path.join(self.tmp.name, "origin.git"), os.path.join(self.tmp.name, "clone")
+        run("git", "clone", "-q", "--bare", self.repo, bare)
+        run("git", "clone", "-q", "file://" + bare, clone)
+        self.start(mode="cloud", repo=clone)
+        state, cloud = os.path.join(clone, ".state"), os.path.join(self.tmp.name, "cloud")
+
+        def add_line(folder, text):
+            with open(os.path.join(folder, "run-log.md"), "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(text + "\n")
+
+        def save(folder):
+            run("git", "add", "-A", cwd=folder)
+            run("git", "commit", "-qm", "x", cwd=folder)
+            pushed = run("git", "push", "-q", "origin", "state", cwd=folder)
+            self.assertEqual(pushed.returncode, 0, pushed.stderr)
+
+        with open(os.path.join(state, ".gitattributes"), "w", encoding="utf-8") as fh:
+            fh.write("run-log.md merge=union\n")
+        add_line(state, "first")
+        save(state)
+        run("git", "clone", "-q", "--branch", "state", "file://" + bare, cloud)
+        add_line(cloud, "from the cloud")
+        save(cloud)
+        add_line(state, "never saved")
+        out = self.start(mode="cloud", repo=clone)
+        self.assertNotIn("could not update", out)
+        self.assertIn("left unsaved", out)
+        with open(os.path.join(state, "run-log.md"), encoding="utf-8") as fh:
+            self.assertEqual(sorted(fh.read().split("\n")), ["", "first", "from the cloud", "never saved"])
 
     def test_the_token_is_checked_but_never_shown(self):
         out = self.start(GITHUB_RO_TOKEN=FAKE_TOKEN)
@@ -178,8 +259,8 @@ class Files(unittest.TestCase):
 
     def test_hooks_are_registered_and_the_guard_fails_closed(self):
         hooks = json.loads(read(".claude", "settings.json"))["hooks"]
-        for event, script in (("SessionStart", "session_start.py"), ("PreToolUse", "guard.py"),
-                              ("PostToolUse", "scan.py")):
+        for event, script in (("SessionStart", "session_start.py"), ("UserPromptSubmit", "session_start.py"),
+                              ("PreToolUse", "guard.py"), ("PostToolUse", "scan.py")):
             hook = hooks[event][0]["hooks"][0]
             self.assertIn(script, hook["command"])
             self.assertTrue(os.path.isfile(os.path.join(HOOKS, script)))

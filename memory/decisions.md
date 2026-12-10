@@ -14,5 +14,6 @@ write "replaced by D-0xx" on the old one.
 | D-007 | 10 Dec 2026 | Ahsan Yasin is treated as a team member. | Mani, setup chat |
 | D-008 | 10 Dec 2026 | Schedule, Tehran time: daily brief Monday to Friday 08:30, weekly prep Wednesday 16:00, post-meeting drafts Friday 09:00. | Mani, setup chat |
 | D-009 | 10 Dec 2026 | Skills are learned from past tasks and marked "unverified". Drafts use names where a Discord handle is unknown. | Mani, setup chat |
-| D-010 | 10 Dec 2026 | This repo is private. | Mani, setup chat |
+| D-010 | 10 Dec 2026 | This repo is private. (replaced by D-012) | Mani, setup chat |
 | D-011 | 10 Dec 2026 | Approved Notion changes may show as made by the shared PM account. | Mani, setup chat |
+| D-012 | 11 Dec 2026 | This repo is public, so anyone can read every file in it, the notebook and the briefs too. | Mani, setup chat |

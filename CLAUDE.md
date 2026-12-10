@@ -46,8 +46,8 @@ automations we have, and build the ones we will need next.
 
 ## Start routine (every session)
 
-1. Read the session start notes. They give the **mode** and the **current time**. If they are missing, the
-   hooks did not run: say so and stop.
+1. Read the session start notes. They come with the first message and give the **mode** and the **current time**;
+   later messages repeat both. If they are missing, the hooks did not run: say so and stop.
    - **CLOUD** (`COLEAD_MODE=cloud`): read and draft only. Nobody is there to answer. Never ask, never wait.
    - **LAPTOP**: Mani is there. Writes are possible after a yes.
 2. Make sure the folder `.state/` exists. If not, tell Mani.
@@ -69,6 +69,7 @@ For a quick question, do only steps 1 and 3 and read the sources the question ne
    - `git -C .state commit -m "daily-check 2026-12-10"`
    - `git -C .state pull --no-rebase --no-edit origin state`
    - `git -C .state push origin state`
+   If the push is refused because another run saved first, do the last two commands again.
    If the start notes say LOCAL ONLY, stop after the commit.
 4. Memory changes:
    - **Laptop**: use `/remember`. It makes a branch `proposal/<date>-memory` and a pull request.
