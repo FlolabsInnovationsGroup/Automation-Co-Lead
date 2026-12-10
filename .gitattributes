@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# The laptop and the cloud both add lines to these files. Keep both sides when they meet.
+run-log.md merge=union
+logs/*.jsonl merge=union
