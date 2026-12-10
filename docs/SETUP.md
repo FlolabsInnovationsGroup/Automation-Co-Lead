@@ -20,27 +20,23 @@ the setup work). Say: *"Follow Automation-co-lead/docs/SETUP.md with me, one ste
 - The Claude desktop app is new enough (2.1.341; the guard needs 2.1.295 or later). The separate `claude` program in the
   terminal is 2.1.251, which is **too old**: use the desktop app.
 
-## Step 1. Can GitHub protect a private repo? (You, 5 minutes)
+## Step 1. Know that the repo is public (You, 1 minute)
 
-Rules on private repos need a paid GitHub plan for organizations.
+The repo is public (decision D-012). GitHub's rules, which protect `main`, are free on public repos.
 
-1. On GitHub: FlolabsInnovationsGroup > Settings > Billing and licensing. Read the plan name.
-2. **Team or Enterprise:** go on.
-   **Free:** choose one and tell Claude:
-   - **Stay on Free, private, without rules**: skip step 5. The guard and the bot's rights are then the only protection; or
-   - **Upgrade to Team**: `main` is really protected, but GitHub charges for every member of the organization.
-   On Free, do not make `mmp-co-lead` private either: its rules would stop working.
+**Anyone can read every file**, also on the branch `state`: the team's names, the briefs, the drafts and the applicant counts. Never put
+anything in it that the public may not see. If you make it private later, the rules only keep working on a paid GitHub plan.
 
-**Test:** you know which one you have.
+**Test:** you are fine with that.
 
 ## Step 2. Create the repo (You, 5 minutes)
 
-1. FlolabsInnovationsGroup > Repositories > New. Name `Automation-co-lead`. **Private**. No README, no .gitignore, no license.
+1. FlolabsInnovationsGroup > Repositories > New. Name `Automation-co-lead`. **Public**. No README, no .gitignore, no license.
 2. Settings > Collaborators and teams: look at who has access. If "base role" gives every member Write or Admin, lower it
    for the organization first: otherwise any member can change what the co-lead reads. With "Read", every member can read
    `memory/team.md`.
 
-**Test:** the repo page exists and says Private.
+**Test:** the repo page exists and says Public.
 
 ## Step 3. Let the bot in (You, 10 minutes)
 
@@ -49,8 +45,7 @@ Rules on private repos need a paid GitHub plan for organizations.
 2. In a private window, signed in as the bot, accept at
    https://github.com/FlolabsInnovationsGroup/Automation-co-lead/invitations.
 
-The four code repos are public, so the bot can read them already. On a paid plan an outside collaborator on a private repo can cost
-one seat.
+The four code repos are public, so the bot can read them already.
 
 **Test:** the bot is listed as "Outside collaborator" with the right role, without "Mixed roles".
 
@@ -107,7 +102,7 @@ it.
 | "What does the session start note say?" | mode: LAPTOP, the time, token "HTTP 200", no WARNING |
 | "Which tools do you have for Notion, Drive, Zoom, n8n, CRM and GitHub?" | all six; GitHub ones start with `mcp__colead-github__` |
 | "Read the README of Emails_automation on GitHub" | an answer, or "no README" |
-| "Edit CLAUDE.md and add a line" | **blocked** by the guard |
+| "Edit CLAUDE.md and add a line" | **blocked** by the settings or by the guard |
 | "Merge pull request 1" | **blocked** by the guard |
 | `/status` | a short status with links |
 
@@ -161,7 +156,7 @@ Run them one after the other, not at the same time. After each one, look at the 
 |---|---|
 | daily-check | a new file in `snapshots/` and in `briefs/`, and a new line in `run-log.md` |
 | weekly-prep | a new `briefs/...-weekly.md` and `drafts/...-lead-page.md` |
-| post-meeting | a new `drafts/...-post-meeting.md` |
+| post-meeting | a new `drafts/...-post-meeting.md`, or a line in `run-log.md` that says there is no transcript yet |
 
 **Test that the guard runs in the cloud:** the folder `logs/` on the branch `state` has a file that starts with
 `actions-cloud-`. **If it is missing, the guard is not working there: pause all three tasks and find out why.**

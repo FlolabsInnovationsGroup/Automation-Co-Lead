@@ -187,6 +187,38 @@ class SessionStart(unittest.TestCase):
         pushed = run("git", "-C", ".state", "push", "origin", "state", cwd=clone)
         self.assertEqual(pushed.returncode, 0, pushed.stderr)
 
+    def test_unsaved_work_does_not_stop_the_update(self):
+        """A chat that ends without saving must not cut the laptop off from the cloud's work."""
+        bare, clone = os.path.join(self.tmp.name, "origin.git"), os.path.join(self.tmp.name, "clone")
+        run("git", "clone", "-q", "--bare", self.repo, bare)
+        run("git", "clone", "-q", "file://" + bare, clone)
+        self.start(mode="cloud", repo=clone)
+        state, cloud = os.path.join(clone, ".state"), os.path.join(self.tmp.name, "cloud")
+
+        def add_line(folder, text):
+            with open(os.path.join(folder, "run-log.md"), "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(text + "\n")
+
+        def save(folder):
+            run("git", "add", "-A", cwd=folder)
+            run("git", "commit", "-qm", "x", cwd=folder)
+            pushed = run("git", "push", "-q", "origin", "state", cwd=folder)
+            self.assertEqual(pushed.returncode, 0, pushed.stderr)
+
+        with open(os.path.join(state, ".gitattributes"), "w", encoding="utf-8") as fh:
+            fh.write("run-log.md merge=union\n")
+        add_line(state, "first")
+        save(state)
+        run("git", "clone", "-q", "--branch", "state", "file://" + bare, cloud)
+        add_line(cloud, "from the cloud")
+        save(cloud)
+        add_line(state, "never saved")
+        out = self.start(mode="cloud", repo=clone)
+        self.assertNotIn("could not update", out)
+        self.assertIn("left unsaved", out)
+        with open(os.path.join(state, "run-log.md"), encoding="utf-8") as fh:
+            self.assertEqual(sorted(fh.read().split("\n")), ["", "first", "from the cloud", "never saved"])
+
     def test_the_token_is_checked_but_never_shown(self):
         out = self.start(GITHUB_RO_TOKEN=FAKE_TOKEN)
         self.assertIn("present, 44 characters, classic", out)

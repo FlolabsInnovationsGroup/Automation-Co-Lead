@@ -8,9 +8,10 @@ description: Prepares the lead for the weekly team meeting with progress, promis
 Runs in the cloud the day before the team meeting. Read and draft only.
 
 1. Do the **start routine** in CLAUDE.md. Read the last seven days of briefs, and the newest post-meeting draft.
-2. Read Notion, the roster, n8n, GitHub and the CRM counts, as in the daily check.
+2. Read Notion, the roster, n8n, all four GitHub repos and the CRM counts, as in the daily check.
 3. **Promises.** Take the commitments from the last team meeting (the newest post-meeting draft; if there is none, give the
-   transcript to `meeting-analyst`). For each: done with proof, in progress, no task yet, or no data.
+   transcript to `meeting-analyst`). If the last meeting has no transcript yet, use the newest meeting that has one, and
+   say which. For each: done with proof, in progress, no task yet, or no data.
 4. **Next tasks.** Make 3 to 5 suggestions with `reference/next-tasks.md`, and owners with `reference/assignment.md`.
 5. Write `.state/briefs/YYYY-MM-DD-weekly.md`:
 

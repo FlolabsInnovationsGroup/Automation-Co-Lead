@@ -92,6 +92,12 @@ def prepare_state(has_remote):
         if code != 0 and "lock" in msg:     # another chat is updating it at the same moment
             time.sleep(2)
             code, msg = run(*pull, cwd=STATE)
+        if code != 0 and "overwritten" in msg and run("git", "branch", "--show-current", cwd=STATE)[1] == "state":
+            run("git", "add", "-A", cwd=STATE)      # the last chat ended without saving its work
+            run("git", "commit", "-qm", "Save work that was left unsaved", cwd=STATE)
+            code, msg = run(*pull, cwd=STATE)
+            if code == 0:
+                notes.append("saved notebook work that an earlier chat left unsaved")
         if code != 0:
             notes.append("WARNING: could not update .state from GitHub: " + guard.mask(msg)[:200])
     if os.path.isdir(STATE):
