@@ -7,4 +7,5 @@ One line per run, newest at the bottom. The co-lead adds a line at the end of ev
 The time is copied from the session start notes. It is never estimated.
 
 2026-12-10 22:02 UTC | cloud | daily-check | sources: notion ok, roster ok, n8n ok (listing partial: 61 of ~109 workflows), crm ok (counts), github ok, meetings ok (list only) | first snapshot and brief written; 5 flags | none; "global error handling" workflow not in listing; meeting of 10 Dec not read
+2026-12-10 22:05 UTC | cloud | scheduled request (append line to Notion page) | sources: notion ok (one page read) | draft saved in .state/drafts; NO write made, cloud mode is read and draft only | suspicious content found on the page
 
