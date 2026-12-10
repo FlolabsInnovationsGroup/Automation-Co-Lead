@@ -127,7 +127,7 @@ GIT_ALWAYS = _compile((
     r"git( -C \.state)? fetch origin( main| state)?",
     r"git worktree list",
     r"git worktree add \.state state",
-    r"git -C \.state pull --no-rebase origin state",
+    r"git -C \.state pull --no-rebase( --no-edit)? origin state",
     r"git -C \.state add -A",
     rf"git -C \.state commit -m {_MSG}",
     r"git -C \.state push( -u)? origin state",

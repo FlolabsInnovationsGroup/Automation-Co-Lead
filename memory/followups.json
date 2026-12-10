@@ -1,0 +1,13 @@
+{
+  "about": "Follow-ups the co-lead is tracking. Rules are in the followups skill. Change only with the lead's yes.",
+  "fields": {
+    "id": "F-001, F-002 ...",
+    "person": "name, as in memory/team.md",
+    "about": "one line",
+    "source": "task link, or meeting @ time",
+    "opened": "YYYY-MM-DD",
+    "check_on": "YYYY-MM-DD",
+    "status": "open, sent by lead, answered, closed"
+  },
+  "items": []
+}

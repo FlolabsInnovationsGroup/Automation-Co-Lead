@@ -75,7 +75,7 @@ def prepare_state(has_remote):
         notes.append(".state folder created" if code == 0 else
                      "WARNING: could not create the .state folder: " + guard.mask(msg)[:200])
     if os.path.isdir(STATE) and has_remote:
-        code, msg = run("git", "pull", "--no-rebase", "origin", "state", cwd=STATE)
+        code, msg = run("git", "pull", "--no-rebase", "--no-edit", "origin", "state", cwd=STATE)
         if code != 0:
             notes.append("WARNING: could not update .state from GitHub: " + guard.mask(msg)[:200])
     if os.path.isdir(STATE):

@@ -204,7 +204,7 @@ class Files(unittest.TestCase):
             with self.subTest(file=name):
                 text = read(name)
                 self.assertIsNone(guard.SECRET.search(text))
-                emails = [e for e in guard.EMAIL.findall(text) if not e.endswith(("@t", "@example.com", "noreply.github.com"))]
+                emails = [e for e in guard.EMAIL.findall(text) if not e.endswith((".example", "@example.com", "noreply.github.com"))]
                 self.assertEqual(emails, [])
 
     def test_line_endings_are_linux(self):
