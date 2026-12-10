@@ -69,6 +69,7 @@ For a quick question, do only steps 1 and 3 and read the sources the question ne
    - `git -C .state commit -m "daily-check 2026-12-10"`
    - `git -C .state pull --no-rebase --no-edit origin state`
    - `git -C .state push origin state`
+   If the push is refused because another run saved first, do the last two commands again.
    If the start notes say LOCAL ONLY, stop after the commit.
 4. Memory changes:
    - **Laptop**: use `/remember`. It makes a branch `proposal/<date>-memory` and a pull request.

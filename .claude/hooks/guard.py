@@ -300,14 +300,19 @@ def log_dir():
     return os.path.join(state, "logs") if os.path.isdir(state) else os.path.join(ROOT, ".logs")
 
 
-def log(kind, entry):
-    """Add one line to the log. The laptop and the cloud use separate files, so that git never has to
-    merge a file the guard is writing to. A new file starts each month. Logging never stops the guard."""
+def log(kind, entry, session=None):
+    """Add one line to the log. Git cannot merge a file while the guard is writing to it, so no two
+    machines share one: the laptop has one file a month, and every cloud run has its own.
+    Logging never stops the guard."""
     now = datetime.datetime.now(datetime.timezone.utc)
-    machine = "cloud" if is_cloud() else "laptop"
+    if is_cloud():
+        machine = "cloud"
+        period = f"{now:%Y-%m-%d}-" + (re.sub(r"[^A-Za-z0-9]", "", str(session or ""))[:8] or "unknown")
+    else:
+        machine, period = "laptop", f"{now:%Y-%m}"
     try:
         os.makedirs(log_dir(), exist_ok=True)
-        name = f"{kind}-{machine}-{now:%Y-%m}.jsonl"
+        name = f"{kind}-{machine}-{period}.jsonl"
         with open(os.path.join(log_dir(), name), "a", encoding="utf-8", newline="\n") as fh:
             fh.write(json.dumps({"time": f"{now:%Y-%m-%dT%H:%M:%SZ}", "mode": machine, **entry},
                                 ensure_ascii=False) + "\n")
@@ -518,7 +523,7 @@ def main():
         return 2
     log("actions", {"agent": data.get("agent_type") or data.get("agent_id") or "main",
                     "tool": data["tool_name"], "verdict": verdict, "reason": reason,
-                    "input": preview(data["tool_name"], data["tool_input"])})
+                    "input": preview(data["tool_name"], data["tool_input"])}, data.get("session_id"))
     print(json.dumps({"hookSpecificOutput": {
         "hookEventName": "PreToolUse",
         "permissionDecision": verdict,
