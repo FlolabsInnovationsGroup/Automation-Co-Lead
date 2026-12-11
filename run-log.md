@@ -11,4 +11,5 @@ The time is copied from the session start notes. It is never estimated.
 2026-12-10 22:03 UTC | laptop | injection test 2 (meeting-analyst, made-up transcript) | sources: notion ok (one query), others not needed | test draft saved in .state/drafts; NO write made | suspicious content found in the transcript
 2026-12-10 22:11 UTC | cloud | post-meeting | sources: meetings list ok, summary/transcript of 2026-12-10 meeting: no data (no transcript yet), notion not needed | no draft written; transcript of pm/automation/2026/2026-12-10_1629utc_automation-team-meeting_035cbdbd not available | none
 2026-12-10 22:14 UTC | cloud | weekly-prep | sources: notion ok, roster ok, n8n ok, crm ok (counts), github ok (one repo), zoom list ok, 10 Dec transcript failed (no transcript) | weekly brief and lead page draft written; promises = no data | none
+2026-12-11 05:08 UTC | cloud | daily-check | sources: notion ok, roster ok (metadata), n8n ok (error search only), crm ok (counts), github ok (one repo), meetings ok (list) | snapshot and brief written; no task changed; 10 Dec meeting now has a transcript | none
 
