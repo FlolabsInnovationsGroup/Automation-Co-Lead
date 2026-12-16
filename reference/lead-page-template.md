@@ -42,10 +42,8 @@ Based on n8n, Notion and GitHub, read <date>. Updated before each meeting, with 
 
 ## 2. Tasks
 The Owner column follows the team's rule: the person in Owner, or the only assignee. Otherwise "no owner", with the assignees.
-### <workstream>   (one table per workstream, same columns)
 | Task | Owner | Status in Notion | Deadline | What was said last meeting | To clarify |
-### Keep or close
-| Task | Status in Notion | Last update |
+   (one table for all of this week's tasks; no headings inside section 2)
 
 ## 3. Action items from the last meetings not in Notion yet
 Proposed to create after the meeting, once owners confirm.
@@ -79,7 +77,10 @@ Everything below was on this page before 16 Dec and is unchanged.
   GitHub link. A meeting summary helps you find things; only the transcript is proof.
 - **People by name**, never as a Notion user mention (a mention carries the person's email address). A person who is not on
   the roster is "not on the roster", never a guess.
-- **Tasks in scope** only (`reference/sources.md`). Say how many older open tasks were left out.
+- **Section 2 is one table** (decision D-014). Never split the tasks by workstream or kind with headings or separate
+  tables, and never add a "Keep or close" list or a count of old tasks left out.
+- **Which tasks go in section 2:** the tasks the lead names for this week's meeting. If the lead has not named them,
+  propose a list in the preview and let the lead change it. Only tasks in scope (`reference/sources.md`).
 - **Links** only to the domains in `.claude/hooks/allowed_domains.txt`. Write workflow names that look like a web address in
   words: "Read AI to Notion" for `Read.ai2Notion`. Notion turns such names into links, and the guard then blocks any later
   change to that section.

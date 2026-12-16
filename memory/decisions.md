@@ -18,3 +18,4 @@ write "replaced by D-0xx" on the old one.
 | D-011 | 10 Dec 2026 | Approved Notion changes may show as made by the shared PM account. | Mani, setup chat |
 | D-012 | 11 Dec 2026 | This repo is public, so anyone can read every file in it, the notebook and the briefs too. | Mani, setup chat |
 | D-013 | 16 Dec 2026 | The lead page is the team's weekly meeting agenda, "Automation Team Meeting - Weekly Agenda", with the same structure as the Multimodal Perception team's agenda (sections 0 to 7 in `reference/lead-page-template.md`). It replaces the six "Co-lead" sections. | Mani, setup chat |
+| D-014 | 16 Dec 2026 | On the lead page, section 2 (Tasks) is one table with all of the week's tasks: no headings or separate tables per kind of task, and no "Keep or close" list. | Mani, setup chat |
