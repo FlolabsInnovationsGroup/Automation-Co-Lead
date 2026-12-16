@@ -165,7 +165,8 @@ If a run cannot push to `state`, look in the task's settings for branch pushes a
 
 ## Step 12. Finish (You, 15 minutes)
 
-1. On the laptop: `/update-lead-page all`. The first time, duplicate the page in Notion as a backup.
+1. On the laptop: `/update-lead-page all`. The page already has its layout (16 Dec 2026), so this only updates the sections
+   that changed.
 2. Send the note in `docs/TEAM-NOTE.md` to the team, after you edit it.
 3. Read `docs/LEAD-GUIDE.md`, then follow `docs/FIRST-TWO-WEEKS.md`.
 4. Four loose ends, found while building:
