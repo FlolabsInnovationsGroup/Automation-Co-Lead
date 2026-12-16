@@ -29,6 +29,6 @@ Runs in the cloud the day before the team meeting. Read and draft only.
 ## Sources
 ```
 
-6. Write a fresh version of the six lead page sections in `.state/drafts/YYYY-MM-DD-lead-page.md`, following
+6. Write a fresh version of lead page sections 0.1 to 4 and 6 in `.state/drafts/YYYY-MM-DD-lead-page.md`, following
    `reference/lead-page-template.md`. The lead puts it on the page with `/update-lead-page`.
 7. Do the **end routine**. Your last message is the weekly prep itself.
