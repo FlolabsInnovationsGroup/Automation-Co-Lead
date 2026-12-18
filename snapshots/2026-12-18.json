@@ -1,0 +1,42 @@
+{"generated_at": "2026-12-18 05:08 UTC",
+ "sources": {"notion": "ok", "roster": "ok (metadata only)", "n8n": "ok (error/crashed search only)", "crm": "ok (counts)", "github": "ok (two repos)", "meetings": "ok (list)"},
+ "tasks": [
+  {"id": "40fa1576955180ed8c7fe370ff54c13f", "name": "The documentation of Applicants' application automation workflow", "status": "In Progress", "priority": "", "owner": "single assignee (Nago)", "due": "", "edited": "2026-12-17 04:53"},
+  {"id": "40fa1576955180718892f5fdadaa6424", "name": "Creating documentation for next automation workflows", "status": "In Progress", "priority": "", "owner": "owner unclear (2 assignees)", "due": "", "edited": "2026-12-17 04:53"},
+  {"id": "439a1576955181168791eda9e5b63eb9", "name": "FLO-CONTENT-SEO-001-07", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2027-02-14", "edited": "2026-12-17 05:50"},
+  {"id": "439a15769551818ea466e82006532982", "name": "FLO-CONTENT-SEO-001-04", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2027-01-06", "edited": "2026-12-17 05:49"},
+  {"id": "439a157695518120aaafcea7a06913a3", "name": "FLO-CONTENT-SEO-001-03", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:51"},
+  {"id": "439a157695518134ad86d2cd06ac2c89", "name": "FLO-CONTENT-SEO-001-02", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:50"},
+  {"id": "439a1576955181719351dc6a4464b3ce", "name": "FLO-CONTENT-SEO-001-06", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:50"},
+  {"id": "439a1576955181ae8953ee543e0cdb7d", "name": "FLO-CONTENT-SEO-001-05", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2027-01-13", "edited": "2026-12-17 05:50"},
+  {"id": "439a15769551815c9129ca10c3c649de", "name": "FLO-CONTENT-SEO-001 parent", "status": "Not Started", "priority": "High", "owner": "person not on roster (user://41ad872b...)", "due": "2026-12-23", "edited": "2026-12-17 05:49"},
+  {"id": "42ba1576955181afa230e75f6d916f3c", "name": "Automate onboarding of new team members, with a CV summary", "status": "In Progress", "priority": "High", "owner": "person not on roster (user://2c1d872b...)", "due": "", "edited": "2026-12-17 02:23"},
+  {"id": "430a1576955180f28824f29573b74234", "name": "Task Title", "status": "In Progress", "priority": "", "owner": "", "due": "", "edited": "2026-12-08 18:18"},
+  {"id": "42ba15769551802b9ca7ec3f8cd1e032", "name": "Complete the final LinkedIn Post Automation", "status": "In Progress", "priority": "", "owner": "single assignee (Chizalum)", "due": "", "edited": "2026-12-07 04:08"},
+  {"id": "42ba15769551806daad6c57b28135cf1", "name": "Task Title", "status": "In Progress", "priority": "", "owner": "", "due": "", "edited": "2026-12-03 19:21"},
+  {"id": "3b0a1576955180f5b060f4a1ab756cc9", "name": "Complete the LinkedIn Post Automation", "status": "In Progress", "priority": "", "owner": "owner unclear", "due": "", "edited": "2026-12-03 19:21"},
+  {"id": "424a1576955180e68813e7fd2efe4138", "name": "Podcast to website upload", "status": "In Progress", "priority": "", "owner": "owner unclear", "due": "", "edited": "2026-12-01 12:33"},
+  {"id": "283a1576955180caabacc45b54a26cd2", "name": "Automate Paula Ferry connecting to everyone that applies", "status": "Not Started", "priority": "", "owner": "single assignee, not on roster", "due": "", "edited": "2026-11-28 13:56"},
+  {"id": "41da157695518048a5e8ffda12de3fa4", "name": "Automating Marketing Team Operations", "status": "In Progress", "priority": "", "owner": "owner unclear", "due": "", "edited": "2026-11-24 13:38"},
+  {"id": "40fa1576955180d1a1d1c7338fa3347f", "name": "Creating independent CRM workflow", "status": "In Progress", "priority": "", "owner": "owner unclear", "due": "", "edited": "2026-11-20 14:31"},
+  {"id": "412a1576955181f6ab0cf84442b217b0", "name": "Automate Discord onboarding of new team members", "status": "In Progress", "priority": "High", "owner": "person not on roster (user://2c1d872b...)", "due": "2026-11-13", "edited": "2026-11-13 14:46"},
+  {"id": "3efa1576955180068889c6ee51282c93", "name": "Automation Team", "status": "Not Started", "priority": "", "owner": "owner unclear", "due": "", "edited": "2026-10-04 20:01"},
+  {"id": "31aa1576955180f08d1feb1477927828", "name": "Implement Global Error Handling & System Monitoring on n8n", "status": "In Progress", "priority": "High", "owner": "owner unclear", "due": "", "edited": "2026-08-30 14:29"},
+  {"id": "3b0a1576955180ffbabcc827d1c4e74e", "name": "Automate Social Media Post Notifications to Discord", "status": "In Progress", "priority": "", "owner": "owner unclear", "due": "", "edited": "2026-08-20 05:03"},
+  {"id": "3aea157695518019bf3ddbaa523d5b05", "name": "Social Media Posts to Discord Alerts", "status": "In Progress", "priority": "", "owner": "owner unclear", "due": "", "edited": "2026-08-10 12:25"}
+ ],
+ "done_recent": [{"id": "428a15769551809c8b0bd5349761b30b", "name": "Implement The My Calender UI (Life & Work)", "status": "Done", "edited": "2026-12-12 06:39 UTC", "proof": "none found"}],
+ "workflows": "not re-read; no run with status error or crashed since 2026-12-17 05:00 UTC (confirmed)",
+ "pull_requests": [
+  {"repo": "Meetings_automation", "number": 1, "title": "Bump python-dotenv from 1.0.1 to 1.2.2 in /zoom_integration", "state": "open since 2026-10-30"},
+  {"repo": "Emails_automation", "number": 1, "title": "Security: remove PolinRider malware", "state": "merged 2026-10-30"}
+ ],
+ "crm_counts": {"people_by_stage": {"NO_ANSWER": 22935, "REJECTED_BY_US": 8804, "NOT_INTERESTED": 5742, "LEAD": 2955, "NEW": 1549, "(none)": 1163, "CONTACTED": 241, "AGREEMENT_SENT": 206, "SATURDAY_MEETING": 204, "REMINDER_AFTER_CONTACTED": 188, "SECOND_REMINDER_CONTACTED": 108, "ATTENDED": 94, "SECOND_MEETING": 91, "SIGNED_PAID": 76, "BEFORE_MEETING": 64, "REMINDER_BEFORE_MEETING": 58, "SIGNED_NON_PAID": 57, "REMINDER_FROM_PAULA": 32, "REMINDER_1ST_IF_INTERESTED": 25, "OPT_2ND_REMINDER_BEFORE_MEETING": 25, "PAUSED_INTERNSHIP": 20, "ROBOCOLLECTIVE_AI": 12, "BRIEFLY_ATTENDED": 9, "INTERESTED": 7, "NOT_ATTENDED": 4}},
+ "newest_meeting": "pm/automation/2026/2026-12-17_1630utc_automation-team-meeting_17bd7c45 (123 min, transcript listed; not read)",
+ "flags": [
+  {"flag": "PROMISE_NOT_TASKED", "task": "meetings 2026-11-26, 2026-12-03, 2026-12-10 (and 2026-12-17 not yet read)", "since": "2026-12-03"},
+  {"flag": "OVERDUE", "task": "412a1576955181f6ab0cf84442b217b0", "since": "2026-11-13"},
+  {"flag": "NO_OWNER", "task": "439a15769551815c9129ca10c3c649de", "since": "2026-12-17"},
+  {"flag": "NO_OWNER", "task": "31aa1576955180f08d1feb1477927828", "since": "2026-12-10"},
+  {"flag": "DONE_WITHOUT_PROOF", "task": "428a15769551809c8b0bd5349761b30b", "since": "2026-12-12"}
+ ]}
