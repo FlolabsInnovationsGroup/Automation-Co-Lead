@@ -1,0 +1,28 @@
+{"generated_at": "2026-12-23 05:08 UTC",
+ "sources": {"notion": "ok", "roster": "ok (metadata only)", "n8n": "ok (error/crashed search only)", "crm": "ok (counts)", "github": "ok (one repo)", "meetings": "ok (list)"},
+ "tasks": [
+  {"id": "43aa1576955181b1bf50d5cb1822a87b", "name": "FLO-BUDDY-001 Release-gated Buddy ecosystem integration", "status": "On Hold", "priority": "High", "owner": "person not on roster (user://41ad872b...)", "due": "", "edited": "2026-12-22 16:10"},
+  {"id": "439a15769551815c9129ca10c3c649de", "name": "FLO-CONTENT-SEO-001 parent", "status": "In Progress", "priority": "High", "owner": "person not on roster (user://41ad872b...)", "due": "2026-12-23", "edited": "2026-12-22 15:15"},
+  {"id": "43aa1576955181bc8cadf3fd12d9d993", "name": "FLO-BUDDY-001-03 Integrated Neuro Buddy and EMS/PMO proof-of-concept", "status": "On Hold", "priority": "High", "owner": "person not on roster (user://2a1d872b...)", "due": "", "edited": "2026-12-20 12:28"},
+  {"id": "43aa1576955181b18730d82351614132", "name": "FLO-MISS-001-01 Mission contract, architecture and PRD reconciliation", "status": "On Hold", "priority": "High", "owner": "Ahsan", "due": "", "edited": "2026-12-20 05:53"},
+  {"id": "43aa15769551816aa7e0d42060814416", "name": "FLO-MISS-001-02 Durable mission workflow and safe execution", "status": "On Hold", "priority": "High", "owner": "Mani", "due": "", "edited": "2026-12-20 05:52"},
+  {"id": "439a157695518120aaafcea7a06913a3", "name": "FLO-CONTENT-SEO-001-03", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:51 (from snapshot 2026-12-22; not edited since 20 Dec)"},
+  {"id": "439a157695518134ad86d2cd06ac2c89", "name": "FLO-CONTENT-SEO-001-02", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:50 (same)"},
+  {"id": "439a1576955181719351dc6a4464b3ce", "name": "FLO-CONTENT-SEO-001-06", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:50 (same)"},
+  {"id": "412a1576955181f6ab0cf84442b217b0", "name": "Automate Discord onboarding of new team members", "status": "In Progress", "priority": "High", "owner": "person not on roster (user://2c1d872b...)", "due": "2026-11-13", "edited": "2026-11-13 14:46"},
+  {"id": "31aa1576955180f08d1feb1477927828", "name": "Implement Global Error Handling & System Monitoring on n8n", "status": "In Progress", "priority": "High", "owner": "owner unclear", "due": "", "edited": "2026-08-30 14:29"}
+ ],
+ "tasks_note": "Other in-scope tasks unchanged from snapshot 2026-12-22 (no edits after 20 Dec in live query); see that file.",
+ "workflows": "not re-read; no run with status error or crashed since 2026-12-22 05:00 UTC (confirmed)",
+ "pull_requests": [
+  {"repo": "Meetings_automation", "number": 1, "title": "Bump python-dotenv from 1.0.1 to 1.2.2 in /zoom_integration", "state": "open since 2026-10-30"}
+ ],
+ "crm_counts": {"NEW": 1568, "CONTACTED": 254, "AGREEMENT_SENT": 207, "SIGNED_PAID": 76, "REMINDER_AFTER_CONTACTED": 201, "LEAD": 2954, "NO_ANSWER": 22958},
+ "newest_meeting": "pm/automation/2026/2026-12-17_1630utc_automation-team-meeting_17bd7c45 (not read; transcript unreadable on 18 Dec). Account buddy: none since 10 Dec.",
+ "flags": [
+  {"flag": "PROMISE_NOT_TASKED", "task": "meetings 2026-11-26, 2026-12-03, 2026-12-10, 2026-12-17", "since": "2026-12-03"},
+  {"flag": "OVERDUE", "task": "412a1576955181f6ab0cf84442b217b0", "since": "2026-11-13"},
+  {"flag": "NO_OWNER", "task": "439a15769551815c9129ca10c3c649de", "since": "2026-12-17"},
+  {"flag": "NO_OWNER", "task": "31aa1576955180f08d1feb1477927828", "since": "2026-12-10"},
+  {"flag": "NO_OWNER", "task": "43aa1576955181b1bf50d5cb1822a87b", "since": "2026-12-21"}
+ ]}
