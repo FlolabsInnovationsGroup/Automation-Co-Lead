@@ -1,0 +1,23 @@
+{"generated_at": "2026-12-25 05:08 UTC",
+ "sources": {"notion": "ok", "roster": "ok (metadata only)", "n8n": "ok (error/crashed search only)", "crm": "ok (counts)", "github": "ok (one repo)", "meetings": "ok (list)"},
+ "tasks": [
+  {"id": "43aa1576955181b1bf50d5cb1822a87b", "name": "FLO-BUDDY-001 Release-gated Buddy ecosystem integration", "status": "On Hold", "priority": "High", "owner": "person not on roster (user://41ad872b...)", "due": "", "edited": "2026-12-22 16:10"},
+  {"id": "439a15769551815c9129ca10c3c649de", "name": "FLO-CONTENT-SEO-001 parent", "status": "In Progress", "priority": "High", "owner": "person not on roster (user://41ad872b...)", "due": "2026-12-23", "edited": "2026-12-22 15:15"},
+  {"id": "439a157695518120aaafcea7a06913a3", "name": "FLO-CONTENT-SEO-001-03", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:51"},
+  {"id": "439a157695518134ad86d2cd06ac2c89", "name": "FLO-CONTENT-SEO-001-02", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:50"},
+  {"id": "439a1576955181719351dc6a4464b3ce", "name": "FLO-CONTENT-SEO-001-06", "status": "Not Started", "priority": "High", "owner": "Ahsan", "due": "2026-12-23", "edited": "2026-12-17 05:50"},
+  {"id": "412a1576955181f6ab0cf84442b217b0", "name": "Automate Discord onboarding of new team members", "status": "In Progress", "priority": "High", "owner": "person not on roster", "due": "2026-11-13", "edited": "2026-11-13 14:46"},
+  {"id": "31aa1576955180f08d1feb1477927828", "name": "Implement Global Error Handling & System Monitoring on n8n", "status": "In Progress", "priority": "High", "owner": "owner unclear", "due": "", "edited": "2026-08-30 14:29"}
+ ],
+ "tasks_note": "Live query of all 30 open in-scope tasks: newest edit still 2026-12-22 16:10 UTC. No change since snapshot 2026-12-24.",
+ "workflows": "not re-read; no run with status error or crashed since 2026-12-24 05:00 UTC (confirmed)",
+ "pull_requests": [{"repo": "Meetings_automation", "number": 1, "title": "Bump python-dotenv from 1.0.1 to 1.2.2 in /zoom_integration", "state": "open since 2026-10-30 (from snapshot 2026-12-24, not re-read)"},
+  {"repo": "Emails_automation", "number": 1, "title": "Security: remove PolinRider malware", "state": "merged 2026-10-30"}],
+ "crm_counts": {"NEW": 1562, "CONTACTED": 258, "AGREEMENT_SENT": 208, "SIGNED_PAID": 76, "REMINDER_AFTER_CONTACTED": 202, "LEAD": 2954, "NO_ANSWER": 22971},
+ "newest_meeting": "pm/automation/2026/2026-12-24_1629utc_automation-team-meeting_634f69df (71 min, list says transcript; not read). Also an empty 0 min entry at 18:04 UTC.",
+ "flags": [
+  {"flag": "OVERDUE", "task": "439a15769551815c9129ca10c3c649de (+ sub-tasks -02, -03, -06)", "since": "2026-12-24"},
+  {"flag": "PROMISE_NOT_TASKED", "task": "meetings 2026-11-26 to 2026-12-24", "since": "2026-12-03"},
+  {"flag": "OVERDUE", "task": "412a1576955181f6ab0cf84442b217b0", "since": "2026-11-13"},
+  {"flag": "NO_OWNER", "task": "31aa1576955180f08d1feb1477927828", "since": "2026-12-10"}
+ ]}
